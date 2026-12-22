@@ -1,0 +1,64 @@
+PACKET 1 – ARP
+
+Frame 292: Packet, 42 bytes on wire (336 bits), 42 bytes captured (336 bits) on interface \Device\NPF_{CD3E4B12-4765-4FCD-9A23-17E62EF9CE61}, id 0
+
+OSI Layer 2 – Data Link Layer
+
+Ethernet II, Src: 6a:d5:1a:9d:11:0d (6a:d5:1a:9d:11:0d), Dst: Intel_bd:6b:cc (00:d4:9e:bd:6b:cc)
+Address Resolution Protocol (request)
+
+
+
+
+PACKET 2 – ICMP
+
+Frame 314: Packet, 74 bytes on wire (592 bits), 74 bytes captured (592 bits) on interface \Device\NPF_{CD3E4B12-4765-4FCD-9A23-17E62EF9CE61}, id 0
+
+OSI Layer 2 – Data Link Layer
+
+Ethernet II, Src: Intel_bd:6b:cc (00:d4:9e:bd:6b:cc), Dst: 6a:d5:1a:9d:11:0d (6a:d5:1a:9d:11:0d)
+    Destination: 6a:d5:1a:9d:11:0d (6a:d5:1a:9d:11:0d)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: Intel_bd:6b:cc (00:d4:9e:bd:6b:cc)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+
+OSI Layer 3 - Network Layer
+
+Internet Protocol Version 4, Src: 10.212.175.102, Dst: 10.212.175.22
+Internet Control Message Protocol
+
+
+
+
+PACKET 3 – DNS
+
+Frame 126: Packet, 79 bytes on wire (632 bits), 79 bytes captured (632 bits) on interface \Device\NPF_{CD3E4B12-4765-4FCD-9A23-17E62EF9CE61}, id 0
+
+OSI Layer 2 - Data Link Layer
+
+Ethernet II, Src: Intel_bd:6b:cc (00:d4:9e:bd:6b:cc), Dst: 6a:d5:1a:9d:11:0d (6a:d5:1a:9d:11:0d)
+    Destination: 6a:d5:1a:9d:11:0d (6a:d5:1a:9d:11:0d)
+        .... ..1. .... .... .... .... = LG bit: Locally administered address (this is NOT the factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Source: Intel_bd:6b:cc (00:d4:9e:bd:6b:cc)
+        .... ..0. .... .... .... .... = LG bit: Globally unique address (factory default)
+        .... ...0 .... .... .... .... = IG bit: Individual address (unicast)
+    Type: IPv4 (0x0800)
+    [Stream index: 0]
+
+OSI Layer 3 - Network Layer
+
+Internet Protocol Version 4, Src: 10.212.175.102, Dst: 10.212.175.22
+
+OSI Layer 4 - Transport Layer
+
+User Datagram Protocol, Src Port: 53047, Dst Port: 53
+
+OSI Layer 7 - Application Layer
+
+Domain Name System (query)
+

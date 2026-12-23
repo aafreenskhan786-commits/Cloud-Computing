@@ -1,0 +1,45 @@
+# TCP/IP Packet Header Analysis
+
+## 1. TCP SYN Packet
+
+**Network Access Layer**
+- Source MAC: 00:d4:9e:bd:6b:cc
+- Destination MAC: 36:c5:19:5d:30:83
+
+**Internet Layer**
+- Source IP: 10.212.175.102
+- Destination IP: 10.212.175.22
+- TTL: 128
+
+**Transport Layer**
+- Protocol: TCP
+- Source Port: 62195
+- Destination Port: 80
+- TCP Flag: SYN
+
+**Application Layer**
+- Initial SYN packet contains no HTTP application data.
+
+---
+
+## 2. DNS Query Packet
+
+**Network Access Layer**
+- Source MAC: 00:d4:9e:bd:6b:cc
+- Destination MAC: 82:88:6f:2a:5c:a8
+
+**Internet Layer**
+- Source IP: 10.212.175.102
+- Destination IP: 10.212.175.22
+- TTL: 128
+
+**Transport Layer**
+- Protocol: UDP
+- Source Port: 57241
+- Destination Port: 53
+
+**Application Layer**
+- Protocol: DNS
+- Query Name: example.com
+- Query Type: AAAA
+- Query Class: IN

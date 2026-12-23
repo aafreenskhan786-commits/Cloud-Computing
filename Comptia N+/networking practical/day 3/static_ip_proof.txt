@@ -1,0 +1,172 @@
+STATIC IP PROOF
+================
+
+Device: Windows laptop
+Network: Personal mobile hotspot
+Adapter: Wi-Fi
+All network changes were made only on the Wi-Fi hotspot connection.
+
+------------------------------------------------------------
+TASK 1 - CONFIGURE STATIC IPv4 AND PING THE HOTSPOT GATEWAY
+------------------------------------------------------------
+
+1. Identify the adapter:
+Command:
+netsh interface show interface
+
+Observed:
+Admin State    State       Type       Interface Name
+Enabled        Connected   Dedicated  Wi-Fi
+
+2. Original Wi-Fi IPv4 configuration from ipconfig:
+IPv4 Address:   10.212.175.102
+Subnet Mask:    255.255.255.0
+Default Gateway: 10.212.175.22
+Link-local IPv6: fe80::c3c2:c4dc:b1d0:7588%15
+
+3. Preliminary check of proposed static address:
+Command:
+ping 10.212.175.250
+
+Observed:
+Reply from 10.212.175.102: Destination host unreachable.
+(4 responses; this preliminary ping alone does not prove an address is free.)
+
+Command:
+arp -a
+
+Observed relevant entries:
+10.212.175.22         82-88-6f-2a-5c-a8     dynamic
+10.212.175.255        ff-ff-ff-ff-ff-ff     static
+No ARP entry for 10.212.175.250 was shown.
+
+4. Set the static IPv4 address (Administrator Command Prompt):
+Command:
+netsh interface ip set address name="Wi-Fi" static 10.212.175.250 255.255.255.0 10.212.175.22
+
+Verified with ipconfig:
+IPv4 Address:   10.212.175.250
+Subnet Mask:    255.255.255.0
+Default Gateway: 10.212.175.22
+
+Gateway test:
+Command:
+ping 10.212.175.22
+
+Observed:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 5ms, Maximum = 9ms, Average = 7ms
+
+------------------------------------------------------------
+TASK 2 - SUBNET CALCULATION AND HIGHEST USABLE HOST TEST
+------------------------------------------------------------
+
+Given:
+IPv4 address: 10.212.175.250
+Subnet mask: 255.255.255.0
+
+Calculation:
+CIDR prefix: /24
+Host bits: 32 - 24 = 8
+Total addresses: 2^8 = 256
+Usable hosts: 256 - 2 = 254
+
+Subnet details:
+Network address:       10.212.175.0
+Broadcast address:     10.212.175.255
+First usable host:     10.212.175.1
+Last usable host:      10.212.175.254
+Usable host count:     254
+
+Preliminary check of highest usable address:
+Command:
+ping 10.212.175.254
+
+Observed:
+Reply from 10.212.175.250: Destination host unreachable.
+(4 responses.)
+
+Command:
+arp -a
+
+Observed relevant entries:
+10.212.175.22         82-88-6f-2a-5c-a8     dynamic
+No ARP entry for 10.212.175.254 was shown.
+(Note: these checks are preliminary and cannot guarantee that no other device will later use the address.)
+
+Set the highest usable host address:
+Command:
+netsh interface ip set address name="Wi-Fi" static 10.212.175.254 255.255.255.0 10.212.175.22
+
+Verified with ipconfig:
+IPv4 Address:   10.212.175.254
+Subnet Mask:    255.255.255.0
+Default Gateway: 10.212.175.22
+
+Gateway test:
+Command:
+ping 10.212.175.22
+
+Observed:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 6ms, Maximum = 41ms, Average = 29ms
+
+------------------------------------------------------------
+TASK 3 - ADD AND TEST DOCUMENTATION IPv6 ADDRESS
+------------------------------------------------------------
+
+Command:
+netsh interface ipv6 add address "Wi-Fi" 2001:db8:3::25
+
+Verified with ipconfig:
+IPv6 Address: 2001:db8:3::25
+Link-local IPv6 Address: fe80::c3c2:c4dc:b1d0:7588%15
+
+IPv6 loopback-to-interface address test:
+Command:
+ping -6 2001:db8:3::25
+
+Observed:
+Reply from 2001:db8:3::25: time<1ms
+Reply from 2001:db8:3::25: time<1ms
+Reply from 2001:db8:3::25: time<1ms
+Reply from 2001:db8:3::25: time<1ms
+
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+
+Note:
+2001:db8::/32 is reserved for documentation and is not intended for public Internet connectivity.
+The address was added with the adapter's /64 prefix as required by the practical.
+
+------------------------------------------------------------
+TASK 4 - RESTORE DHCP, REMOVE CUSTOM IPv6, AND VERIFY
+------------------------------------------------------------
+
+Restore IPv4 address assignment to DHCP:
+Command:
+netsh interface ip set address name="Wi-Fi" dhcp
+
+Remove the custom IPv6 address:
+Command:
+netsh interface ipv6 delete address "Wi-Fi" 2001:db8:3::25
+
+Final ipconfig verification:
+IPv4 Address:   10.212.175.102
+Subnet Mask:    255.255.255.0
+Default Gateway: 10.212.175.22
+Link-local IPv6: fe80::c3c2:c4dc:b1d0:7588%15
+Custom address 2001:db8:3::25: not present
+
+Final gateway test:
+Command:
+ping 10.212.175.22
+
+Observed:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 7ms, Maximum = 11ms, Average = 9ms
+
+Conclusion:
+The static IPv4 configuration and subnet test succeeded, the documentation IPv6 address was added and pinged successfully, and the Wi-Fi adapter was returned to DHCP with the custom IPv6 address removed.
+
+
+

@@ -1,0 +1,48 @@
+# Sai Kirana Mart – Subnetting Practical Proof
+
+## 1. Subnet Table
+
+Subnet Mask: 255.255.255.192 (/26)
+
+| Site | Network | First Host | Last Host | Broadcast |
+|---|---|---|---|---|
+| Head Office | 192.168.50.0 | 192.168.50.1 | 192.168.50.62 | 192.168.50.63 |
+| Branch 1 | 192.168.50.64 | 192.168.50.65 | 192.168.50.126 | 192.168.50.127 |
+| Branch 2 | 192.168.50.128 | 192.168.50.129 | 192.168.50.190 | 192.168.50.191 |
+| Branch 3 | 192.168.50.192 | 192.168.50.193 | 192.168.50.254 | 192.168.50.255 |
+
+## 2. PC IP Configuration
+
+| PC | IP Address | Subnet Mask |
+|---|---|---|
+| HO-PC1 | 192.168.50.1 | 255.255.255.192 |
+| HO-PC2 | 192.168.50.62 | 255.255.255.192 |
+| B1-PC1 | 192.168.50.65 | 255.255.255.192 |
+| B1-PC2 | 192.168.50.126 | 255.255.255.192 |
+| B2-PC1 | 192.168.50.129 | 255.255.255.192 |
+| B2-PC2 | 192.168.50.190 | 255.255.255.192 |
+| B3-PC1 | 192.168.50.193 | 255.255.255.192 |
+| B3-PC2 | 192.168.50.254 | 255.255.255.192 |
+
+Default Gateway: Blank on all PCs.
+
+## 3. Ping Test Results
+
+### Same-site communication
+1. HO-PC1 → HO-PC2 (192.168.50.62): Successful
+2. B1-PC1 → B1-PC2 (192.168.50.126): Successful
+3. B2-PC1 → B2-PC2 (192.168.50.190): Successful
+4. B3-PC1 → B3-PC2 (192.168.50.254): Successful
+
+### Cross-subnet communication
+1. HO-PC1 → B1-PC1 (192.168.50.65): Request timed out
+2. HO-PC1 → B2-PC1 (192.168.50.129): Request timed out
+3. HO-PC1 → B3-PC1 (192.168.50.193): Request timed out
+
+## 4. Conclusion
+
+The 192.168.50.0/24 network was divided into four equal /26 subnets for Sai Kirana Mart Head Office and three branches.
+
+All PCs within the same site communicated successfully. Communication between different subnets failed because no router was configured.
+
+The Cisco 2960 switch was kept at its default configuration.

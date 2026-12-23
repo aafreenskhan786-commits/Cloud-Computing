@@ -1,0 +1,217 @@
+NETWORK CONNECTIVITY REPORT
+===========================
+
+Device IPv4 Address: 10.212.175.102
+Subnet Mask: 255.255.255.0
+Default Gateway: 10.212.175.22
+DNS Server Used: 10.212.175.22
+
+
+TASK 1: LAYER-BY-LAYER PING TESTS
+=================================
+
+1. Loopback Test
+
+Command:
+ping -n 4 127.0.0.1
+
+Output:
+Pinging 127.0.0.1 with 32 bytes of data:
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+
+Ping statistics:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+
+2. Own IP Address Test
+
+Command:
+ping -n 4 10.212.175.102
+
+Output:
+Pinging 10.212.175.102 with 32 bytes of data:
+Reply from 10.212.175.102: bytes=32 time<1ms TTL=128
+Reply from 10.212.175.102: bytes=32 time<1ms TTL=128
+Reply from 10.212.175.102: bytes=32 time<1ms TTL=128
+Reply from 10.212.175.102: bytes=32 time<1ms TTL=128
+
+Ping statistics:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+
+3. Default Gateway Test
+
+Command:
+ping -n 4 10.212.175.22
+
+Output:
+Pinging 10.212.175.22 with 32 bytes of data:
+Reply from 10.212.175.22: bytes=32 time=36ms TTL=64
+Reply from 10.212.175.22: bytes=32 time=33ms TTL=64
+Reply from 10.212.175.22: bytes=32 time=4ms TTL=64
+Reply from 10.212.175.22: bytes=32 time=31ms TTL=64
+
+Ping statistics:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 4ms, Maximum = 36ms, Average = 26ms
+
+
+4. Internet Connectivity Test
+
+Command:
+ping -n 4 example.com
+
+Output:
+Pinging example.com [2606:4700:9765:72db:f2c5:0:ef6b:ff98] with 32 bytes of data:
+Reply from 2606:4700:9765:72db:f2c5:0:ef6b:ff98: time=92ms
+Reply from 2606:4700:9765:72db:f2c5:0:ef6b:ff98: time=89ms
+Reply from 2606:4700:9765:72db:f2c5:0:ef6b:ff98: time=82ms
+Reply from 2606:4700:9765:72db:f2c5:0:ef6b:ff98: time=113ms
+
+Ping statistics:
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss)
+Minimum = 82ms, Maximum = 113ms, Average = 94ms
+
+
+TASK 2: ROUND-TRIP PERFORMANCE TESTS
+====================================
+
+1. Default Gateway Performance
+
+Command:
+ping -n 30 10.212.175.22
+
+Summary:
+Packets: Sent = 30, Received = 30, Lost = 0 (0% loss)
+Minimum = 3ms, Maximum = 53ms, Average = 22ms
+
+Packet Loss: 0%
+Average Time: 22 ms
+
+
+2. Internet Performance
+
+Command:
+ping -n 30 example.com
+
+Summary:
+Packets: Sent = 30, Received = 30, Lost = 0 (0% loss)
+Minimum = 46ms, Maximum = 388ms, Average = 99ms
+
+Packet Loss: 0%
+Average Time: 99 ms
+
+
+TASK 3: TRACEROUTE TESTS
+========================
+
+1. Route to example.com
+
+Command:
+tracert -d example.com
+
+Output:
+Tracing route to example.com [2606:4700:9765:72db:f2ca:0:ef6b:ff98]
+over a maximum of 30 hops:
+
+  1     5 ms     3 ms     2 ms  2401:4900:c46f:c1e5::a0
+  2    36 ms    44 ms    33 ms  2401:4900:1:a0e9::2
+  3   105 ms    35 ms    80 ms  2404:a800:2a00:20a::22
+  4    87 ms    53 ms    41 ms  2404:a800:2a00:20a::21
+  5   125 ms    91 ms   105 ms  2404:a800:0:4::41
+  6   133 ms    76 ms   124 ms  2404:a800:0:29::225
+  7   100 ms    75 ms    78 ms  2606:4700:9765:72db:f2ca:0:ef6b:ff98
+
+Trace complete.
+
+Default Gateway Address: 10.212.175.22
+
+
+2. Route to Default Gateway
+
+Command:
+tracert -d 10.212.175.22
+
+Output:
+Tracing route to 10.212.175.22 over a maximum of 30 hops
+
+  1    32 ms     4 ms     3 ms  10.212.175.22
+
+Trace complete.
+
+
+TASK 4: DNS LOOKUP TESTS
+========================
+
+DNS Server: 10.212.175.22
+
+1. A Record Lookup
+
+Command:
+nslookup -type=A example.com
+
+Output:
+Server:  UnKnown
+Address:  10.212.175.22
+
+Non-authoritative answer:
+Name:    example.com
+Addresses:  104.20.23.154
+          172.66.147.243
+
+
+2. AAAA Record Lookup
+
+Command:
+nslookup -type=AAAA example.com
+
+Output:
+Server:  UnKnown
+Address:  10.212.175.22
+
+Non-authoritative answer:
+Name:    example.com
+Address:  2606:4700:90c5:72db:f243:0:ef6b:ff98
+
+
+3. NS Record Lookup
+
+Command:
+nslookup -type=NS example.com
+
+Output:
+Server:  UnKnown
+Address:  10.212.175.22
+
+Non-authoritative answer:
+example.com nameserver = elliott.ns.cloudflare.com
+example.com nameserver = hera.ns.cloudflare.com
+
+
+FINAL RESULTS
+=============
+
+1. PING:
+Command: ping -n 4 127.0.0.1
+Result: Loopback responded successfully with 0% packet loss.
+
+2. TRACERT:
+Command: tracert -d example.com
+Result: Destination reached successfully in 7 hops.
+
+3. NSLOOKUP:
+Command: nslookup -type=A example.com
+Result: DNS successfully resolved example.com into IPv4 addresses.
+
+CONCLUSION:
+The laptop's local network connectivity, default gateway,
+internet connectivity, routing and DNS resolution were
+successfully tested. All ping tests showed 0% packet loss.
+The DNS queries for A, AAAA and NS records were successful.
+
+END OF REPORT

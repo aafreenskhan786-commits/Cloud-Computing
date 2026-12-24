@@ -1,0 +1,64 @@
+# Navkar Tax Associates – Firewall Practical
+
+## Task 1: Block Outbound Ping
+Initial ping: Successful
+Rule created: tops_block_ping_out
+Blocked ping: General failure
+Rule disabled: Successful
+Final ping: Successful
+
+## Task 2: Block nslookup.exe
+Rule created: tops_block_nslookup_out
+nslookup example.com: Request timed out
+Ping to gateway: Successful
+
+## Task 3: Allow Trusted Helper
+Not performed – Helper device was unavailable.
+No inbound allow rule was created.
+
+## Task 4: Firewall Backup
+Backup exported: ca_firewall_backup.wfw
+
+## Firewall Rule Verification
+
+C:\Windows\System32>netsh advfirewall export "ca_firewall_backup.wfw"
+Ok.
+
+
+C:\Windows\System32>netsh advfirewall firewall show rule name="tops_block_ping_out"
+
+Rule Name:                            tops_block_ping_out
+----------------------------------------------------------------------
+Enabled:                              No
+Direction:                            Out
+Profiles:                             Domain,Private,Public
+Grouping:
+LocalIP:                              Any
+RemoteIP:                             Any
+Protocol:                             ICMPv4
+                                      Type    Code
+                                      8       Any
+Edge traversal:                       No
+Action:                               Block
+Ok.
+
+
+C:\Windows\System32>netsh advfirewall firewall show rule name="tops_block_nslookup_out"
+
+Rule Name:                            tops_block_nslookup_out
+----------------------------------------------------------------------
+Enabled:                              Yes
+Direction:                            Out
+Profiles:                             Domain,Private,Public
+Grouping:
+LocalIP:                              Any
+RemoteIP:                             Any
+Protocol:                             Any
+Edge traversal:                       No
+Action:                               Block
+Ok.
+
+
+C:\Windows\System32>netsh advfirewall firewall show rule name="tops_allow_ping_in"
+
+No rules match the specified criteria.

@@ -46,3 +46,4 @@ The 192.168.50.0/24 network was divided into four equal /26 subnets for Sai Kira
 All PCs within the same site communicated successfully. Communication between different subnets failed because no router was configured.
 
 The Cisco 2960 switch was kept at its default configuration.
+

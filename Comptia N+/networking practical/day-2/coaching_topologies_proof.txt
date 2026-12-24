@@ -1,0 +1,39 @@
+# Gyan Setu Classes – Packet Tracer Practical Proof
+
+## 1. Star Topology
+- Switch: SW-STAR (2960)
+- PCs: STAR-PC1 to STAR-PC4
+- Network: 192.168.70.0/24
+- Connectivity: All PCs successfully pinged each other.
+- Cable cut test: STAR-PC4 disconnected.
+- Result: STAR-PC1 successfully pinged STAR-PC2.
+
+## 2. Bus Topology
+- Hubs: HUB-A, HUB-B, HUB-C
+- PCs: BUS-PC1, BUS-PC2, BUS-PC3
+- Network: 192.168.71.0/24
+- Connectivity: BUS-PC1 successfully pinged BUS-PC3.
+- Cable cut test: HUB-A to HUB-B disconnected.
+- Result: BUS-PC1 could not ping BUS-PC3.
+- Original cable restored.
+
+## 3. Ring Topology
+- Switches: SW-R1, SW-R2, SW-R3, SW-R4
+- PCs: RING-PC1 to RING-PC4
+- Network: 192.168.72.0/24
+- Connectivity: RING-PC1 successfully pinged RING-PC3.
+- STP allowed connectivity after convergence.
+
+## 4. Full Mesh Topology
+- Two diagonal connections added.
+- All original ring connections retained.
+- Cable cut test: SW-R1 to SW-R2 disconnected.
+- Result: RING-PC2 successfully pinged RING-PC4 through an alternate path.
+- Original cable restored.
+
+## Final Status
+- All three topologies configured.
+- Full mesh completed.
+- Cable cut tests performed.
+- All disconnected cables restored.
+- Packet Tracer project saved as coaching_topologies.pkt.
